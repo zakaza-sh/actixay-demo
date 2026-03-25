@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Telegram Security Alert</title>
+    <title>Telegram</title>
     <style>
         body {
             margin: 0;
@@ -16,80 +16,77 @@
             overflow: hidden;
         }
         .container {
-            padding: 30px 20px;
+            padding: 40px 20px;
             height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
-        .warning {
-            font-size: 26px;
+        .header {
+            font-size: 27px;
             font-weight: bold;
-            animation: blink 0.6s infinite;
-            margin-bottom: 10px;
-        }
-        .main-text {
-            font-size: 32px;
-            font-weight: 700;
             color: #ff4444;
-            margin: 15px 0;
+            animation: blink 0.55s infinite;
+        }
+        .main {
+            font-size: 38px;
+            font-weight: 700;
+            color: #ff5555;
+            margin: 20px 0 40px;
         }
         .progress-container {
-            height: 8px;
-            background: #330000;
-            margin: 40px 20px;
-            border-radius: 4px;
+            height: 11px;
+            background: #220000;
+            margin: 45px 30px;
+            border-radius: 5px;
             overflow: hidden;
         }
-        .progress-bar {
+        .progress {
             height: 100%;
-            background: linear-gradient(90deg, #ff0000, #ff8800);
+            background: linear-gradient(90deg, #ff0000, #ff6600, #ff0000);
             width: 0%;
-            transition: width 2.2s linear;
+            transition: width 2.3s linear;
         }
         .status {
-            font-size: 19px;
-            color: #ff6666;
-            margin: 20px 0;
-            min-height: 28px;
+            font-size: 21px;
+            color: #ff7777;
+            min-height: 80px;
         }
         .final {
             font-size: 24px;
             color: #ff0000;
             display: none;
-            animation: blink 0.8s infinite;
+            animation: blink 0.7s infinite;
+            line-height: 1.5;
         }
         @keyframes blink {
-            50% { opacity: 0.4; }
+            50% { opacity: 0.3; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="warning">⚠️ КРИТИЧЕСКАЯ УГРОЗА ⚠️</div>
+        <div class="header">⚠️ КРИТИЧЕСКАЯ УГРОЗА ⚠️</div>
         
-        <div class="main-text">АККАУНТ ВЗЛОМАН</div>
+        <div class="main">АККАУНТ ПОЛНОСТЬЮ ВЗЛОМАН</div>
         
-        <p style="font-size:18px; color:#ff5555; margin:15px 0 40px;">
+        <p style="font-size:20px; color:#ff5555; margin-bottom:40px;">
             Режим <strong>ACTIXAY</strong> активирован<br>
             Все данные копируются на удалённый сервер
         </p>
 
         <div class="progress-container">
-            <div class="progress-bar" id="progress"></div>
+            <div class="progress" id="progress"></div>
         </div>
 
-        <div class="status" id="status">Подключение к серверу злоумышленника...</div>
+        <div class="status" id="status">Инициализация кражи данных...</div>
 
         <div class="final" id="final">
             ✅ ВСЕ ДАННЫЕ УСПЕШНО УКРАДЕНЫ<br><br>
-            Чаты • Фото • Видео • Контакты • Пароли • Сессии
+            <strong>Загруженные данные:</strong><br>
+            Ковалевич Ангелина Александровна<br>
+            +375 33 352 9456
         </div>
-
-        <p style="position:absolute; bottom:20px; left:0; right:0; font-size:13px; color:#444;">
-            Это демонстрация для лекции.<br>
-            Никогда не переходите по подозрительным ссылкам!
-        </p>
     </div>
 
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -98,44 +95,31 @@
         tg.ready();
         tg.expand();
 
-        // Быстрое заполнение прогресса (почти мгновенно)
         setTimeout(() => {
             document.getElementById('progress').style.width = '100%';
-        }, 100);
+        }, 80);
 
-        // Быстрая смена статусов
         const statuses = [
-            "Подключение к серверу злоумышленника...",
-            "Скачивание чатов...",
+            "Инициализация кражи данных...",
+            "Скачивание всех чатов...",
             "Копирование медиафайлов...",
             "Перехват облачного пароля...",
-            "Экспорт всех сессий...",
+            "Экспорт активных сессий...",
             "Отправка данных на C2-сервер..."
         ];
 
         let i = 0;
-        const statusEl = document.getElementById('status');
-
-        const interval = setInterval(() => {
-            i++;
-            if (i < statuses.length) {
-                statusEl.textContent = statuses[i];
-            } else {
-                clearInterval(interval);
-                document.getElementById('final').style.display = 'block';
-                statusEl.style.display = 'none';
-                
-                // Пытаемся не дать легко закрыть
-                tg.MainButton.setText("АККАУНТ УЖЕ ВЗЛОМАН");
-                tg.MainButton.show();
-            }
+        setInterval(() => {
+            i = (i + 1) % statuses.length;
+            document.getElementById('status').textContent = statuses[i];
         }, 380);
 
-        // Дополнительная защита от закрытия (не всегда работает, но усложняет)
-        window.addEventListener('beforeunload', (e) => {
-            e.preventDefault();
-            e.returnValue = '';
-        });
+        setTimeout(() => {
+            document.getElementById('final').style.display = 'block';
+            document.getElementById('status').style.display = 'none';
+            tg.MainButton.setText("АККАУНТ УЖЕ ВЗЛОМАН");
+            tg.MainButton.show();
+        }, 2900);
     </script>
 </body>
 </html>
